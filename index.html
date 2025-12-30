@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Max Albert — Senior Solutions Architect specializing in high-performance digital systems.">
+    <title>MAX ALBERT | Solutions Architect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #030303;
+            --surface: #0a0a0a;
+            --surface-hover: #121212;
+            --border: rgba(255, 255, 255, 0.06);
+            --text-main: #ffffff;
+            --text-dim: #88888b;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.3);
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            --header-h: 90px;
+        }
+
+        /* --- Reset & Smoothness --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Custom Cursor --- */
+        #cursor {
+            position: fixed; width: 10px; height: 10px; background: #fff;
+            border-radius: 50%; pointer-events: none; z-index: 9999;
+            mix-blend-mode: difference; transition: transform 0.2s;
+        }
+        #cursor-follower {
+            position: fixed; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%; pointer-events: none; z-index: 9998;
+            transition: transform 0.1s, background 0.3s;
+        }
+
+        /* --- Scroll Progress --- */
+        #progress-bar {
+            position: fixed; top: 0; left: 0; height: 4px;
+            background: var(--accent); width: 0%; z-index: 10000;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(3, 3, 3, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container {
+            max-width: 1400px; margin: 0 auto; padding: 0 2rem;
+            height: var(--header-h); display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; text-decoration: none; color: #fff; }
+        .logo span { color: var(--accent); }
+        nav ul { display: flex; list-style: none; gap: 3rem; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-dim); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+        nav a:hover { color: #fff; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+        }
+        .hero h1 { font-size: clamp(3.5rem, 12vw, 7.5rem); line-height: 0.9; font-weight: 800; letter-spacing: -5px; }
+        .hero p { max-width: 600px; color: var(--text-dim); margin-top: 2rem; font-size: 1.1rem; }
+
+        /* --- Portfolios Section --- */
+        .section-padding { padding: 140px 2rem; max-width: 1400px; margin: 0 auto; }
+        .section-header { margin-bottom: 6rem; position: relative; }
+        .section-header h2 { font-size: 4rem; letter-spacing: -3px; }
+        
+        .projects-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 2.5rem;
+        }
+        .project-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+            overflow: hidden; position: relative; transition: var(--transition);
+            text-decoration: none; color: inherit; display: block;
+        }
+        .project-card:hover { border-color: var(--accent); transform: translateY(-10px); }
+        
+        .project-img {
+            width: 100%; height: 280px; background-size: cover; background-position: center;
+            transition: transform 0.8s ease; filter: grayscale(20%);
+        }
+        .project-card:hover .project-img { transform: scale(1.1); filter: grayscale(0%); }
+
+        .project-overlay {
+            padding: 2rem; background: linear-gradient(to top, var(--surface) 30%, transparent);
+        }
+        .tag { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- Contact Section --- */
+        .contact-section { background: #000; border-top: 1px solid var(--border); }
+        .contact-flex { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+        
+        .contact-box {
+            flex: 1; min-width: 300px; padding: 2.5rem; background: var(--surface);
+            border-radius: 24px; border: 1px solid var(--border); transition: var(--transition);
+        }
+        .contact-box:hover { border-color: var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .contact-label { color: var(--text-dim); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 1rem; display: block; }
+        .contact-value { font-size: 1.3rem; font-weight: 700; color: #fff; text-decoration: none; display: block; }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            * { cursor: auto !important; }
+            #cursor, #cursor-follower { display: none; }
+            .section-header h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <div id="progress-bar"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">ALBERT<span>.</span>ARCH</a>
+            <nav>
+                <ul>
+                    <li><a href="#portfolio">Our Portfolios</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#contact" style="background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 100px; font-size: 0.7rem;">Hire Architect</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="reveal">
+                <span style="font-family: 'JetBrains Mono', monospace; color: var(--accent); letter-spacing: 4px;">SYSTEM OPERATIONAL 2025</span>
+                <h1>Architecting<br>Digital Excellence<span>.</span></h1>
+                <p>Enterprise-grade development for visionary brands. Specializing in high-performance architecture and commercial web systems.</p>
+            </div>
+        </section>
+
+        <section id="portfolio" class="section-padding">
+            <div class="section-header reveal">
+                <h2 style="color: var(--text-dim); font-size: 1.2rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 1rem;">Selected Works</h2>
+                <h2>Our Portfolios</h2>
+            </div>
+
+            <div class="projects-grid">
+                <a href="https://maxalbertofficial-max.github.io/THOR-ELECTRONICS-/" target="_blank" class="project-card reveal">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800');"></div>
+                    <div class="project-overlay">
+                        <span class="tag">E-Commerce Architecture</span>
+                        <h3 style="font-size: 1.6rem; margin: 10px 0;">Thor Electronics</h3>
+                        <p style="color: var(--text-dim);">Industrial-grade electronics ecosystem built for scale.</p>
+                    </div>
+                </a>
+
+                <a href="https://maxalbertofficial-max.github.io/FOR-SALE-WEBSITE-HERE-/" target="_blank" class="project-card reveal">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800');"></div>
+                    <div class="project-overlay">
+                        <span class="tag">Marketplace Infrastructure</span>
+                        <h3 style="font-size: 1.6rem; margin: 10px 0;">Premium Asset Hub</h3>
+                        <p style="color: var(--text-dim);">Secure transaction portal for high-value digital assets.</p>
+                    </div>
+                </a>
+
+                <a href="https://maxalbertofficial-max.github.io/PREMIUM/" target="_blank" class="project-card reveal">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800');"></div>
+                    <div class="project-overlay">
+                        <span class="tag">UI/UX Concept</span>
+                        <h3 style="font-size: 1.6rem; margin: 10px 0;">The Premium Edit</h3>
+                        <p style="color: var(--text-dim);">Minimalist editorial design focused on conversion flow.</p>
+                    </div>
+                </a>
+
+                <a href="https://maxalbertofficial-max.github.io/NOBITA-SHOPIFY-/" target="_blank" class="project-card reveal">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800');"></div>
+                    <div class="project-overlay">
+                        <span class="tag">Custom Shopify Dev</span>
+                        <h3 style="font-size: 1.6rem; margin: 10px 0;">Nobita Storefront</h3>
+                        <p style="color: var(--text-dim);">Advanced Shopify architecture with bespoke liquid components.</p>
+                    </div>
+                </a>
+
+                <a href="https://maxalbertofficial-max.github.io/For-Sale-/" target="_blank" class="project-card reveal">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800');"></div>
+                    <div class="project-overlay">
+                        <span class="tag">SaaS Deployment</span>
+                        <h3 style="font-size: 1.6rem; margin: 10px 0;">For-Sale Engine</h3>
+                        <p style="color: var(--text-dim);">Conversion-optimized landing system for software products.</p>
+                    </div>
+                </a>
+
+                <a href="https://maxalbertofficial-max.github.io/For-Sale-Website-./" target="_blank" class="project-card reveal">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=800');"></div>
+                    <div class="project-overlay">
+                        <span class="tag">Web Architecture</span>
+                        <h3 style="font-size: 1.6rem; margin: 10px 0;">Strategic Core Site</h3>
+                        <p style="color: var(--text-dim);">A clean, functional deployment for modern web standards.</p>
+                    </div>
+                </a>
+
+                <a href="https://maxalbertofficial-max.github.io/For-sale-Premium-website/" target="_blank" class="project-card reveal">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800');"></div>
+                    <div class="project-overlay">
+                        <span class="tag">High-End Luxury UI</span>
+                        <h3 style="font-size: 1.6rem; margin: 10px 0;">Premium Web Tier</h3>
+                        <p style="color: var(--text-dim);">Luxury-focused digital experience with smooth interactions.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="contact" class="section-padding contact-section">
+            <div class="section-header reveal">
+                <h2 style="color: var(--text-dim); font-size: 1.2rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 1rem;">Available Q1 2025</h2>
+                <h2>Contact Us</h2>
+            </div>
+
+            <div class="contact-flex reveal">
+                <div class="contact-box">
+                    <span class="contact-label">OFFICIAL EMAIL</span>
+                    <a href="mailto:maxalbertofficial@gmail.com" class="contact-value">maxalbertofficial@gmail.com</a>
+                </div>
+
+                <div class="contact-box">
+                    <span class="contact-label">CONTACT NUMBER</span>
+                    <a href="tel:+17828315342" class="contact-value">+1 (782) 831-5342</a>
+                </div>
+            </div>
+            
+            <div class="reveal" style="margin-top: 4rem; text-align: center; color: var(--text-dim);">
+                <p>// Average response time: 4 Business Hours</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 2rem; text-align: center; border-top: 1px solid var(--border);">
+        <p style="font-size: 0.7rem; letter-spacing: 3px; color: var(--text-dim);">© 2025 MAX ALBERT — SOLUTIONS ARCHITECT. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.querySelector('#cursor');
+        const follower = document.querySelector('#cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0 });
+            gsap.to(follower, { x: e.clientX - 15, y: e.clientY - 15, duration: 0.15 });
+        });
+
+        // Hover effect for cursor
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                follower.style.transform = 'scale(2)';
+                follower.style.background = 'rgba(255,255,255,0.1)';
+            });
+            link.addEventListener('mouseleave', () => {
+                follower.style.transform = 'scale(1)';
+                follower.style.background = 'transparent';
+            });
+        });
+
+        // Tilt Initialization
+        VanillaTilt.init(document.querySelectorAll(".project-card"), {
+            max: 5,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2,
+        });
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.querySelector('#progress-bar').style.width = scrolled + '%';
+        });
+
+        // Reveal Animation with Staggering
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    gsap.fromTo(entry.target, 
+                        { opacity: 0, y: 30 }, 
+                        { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
+                    );
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
